@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Roadmap Website</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="awesome/6.5.https://cdnjs.cloudflare.com/ajax/libs/font-0/css/all.min.css">
+</head>
+<script>
+  function toggleTheme() {
+    const body = document.body;
+    const currentTheme = body.classList.toggle('dark-theme');
+    localStorage.setItem('theme', currentTheme ? 'dark' : 'light');
+    updateThemeButton();
+  }
+
+  function updateThemeButton() {
+    const isDark = document.body.classList.contains('dark-theme');
+    const btn = document.getElementById('themeToggleBtn');
+    if (btn) {
+      btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
+  }
+
+  // On page load, apply saved theme
+  window.onload = function () {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      document.body.classList.add('dark-theme');
+    }
+    updateThemeButton();
+  };
+</script>
+
+
+<body>
+
+  <!-- 🌐 Navbar -->
+  <header class="navbar">
+    <nav class="nav-container">
+  <div class="logo">
+    <img src="logof.jpg" alt="Logo" />
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="roadmap.html">Roadmap</a></li>
+    <li><a href="#">Resources</a></li>
+    <li><a href="contact.html">Contact</a></li>
+   
+  </ul>
+</nav>
+
+  </header>
+
+
+
+  <!-- 🎞️ Hero Slider -->
+  <section class="hero-slider">
+    <div class="slides-container">
+      <div class="slide active">
+        <img src="roadmap1.jpg" alt="road1">
+        <div class="slide-caption">
+          <h1>Welcome to Your Roadmap Platform</h1>
+          <p>Empowering learners with structured guidance and quality resources.</p>
+        </div>
+      </div>
+      <div class="slide">
+         <img src="roadmap2.jpg" alt="road2">
+        <div class="slide-caption">
+          <h1>Career Ready Roadmaps</h1>
+          <p>Stay ahead with our curated study and job prep plans.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="roadmap4.jpg" alt="road4">
+       
+        <div class="slide-caption">
+          <h1>Learn with Clarity</h1>
+          <p>Each step in your journey made simple and goal-oriented.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="roadmap3.jpg" alt="road3">
+        <div class="slide-caption">
+          <h1>Your Future, Our Priority</h1>
+          <p>Let us guide you towards your education or career goals.</p>
+        </div>
+      </div>
+    </div>
+    <div class="dots">
+      <span class="dot active" onclick="moveToSlide(0)"></span>
+      <span class="dot" onclick="moveToSlide(1)"></span>
+      <span class="dot" onclick="moveToSlide(2)"></span>
+      <span class="dot" onclick="moveToSlide(3)"></span>
+    </div>
+  </section>
+
+  <!-- 🎯 Zig-Zag Sections -->
+  <section class="zigzag-section" id="mission">
+    <div class="zigzag-item image-left">
+      <div class="zigzag-image">
+        <img src="msnimg.jpg" alt="Mission Image" />
+      </div>
+      <div class="zigzag-text">
+        <h2 style="color: #4141eb;">Our Mission</h2>
+        <p>To simplify complex learning paths and help learners achieve success through clearly defined roadmaps, practical guidance, and curated resources.</p>
+      </div>
+    </div>
+
+    <div class="zigzag-item image-right">
+      <div class="zigzag-image">
+        <img src="vsnf.jpg" alt="vsn">
+      </div>
+      <div class="zigzag-text">
+        <h2 style="color: #4141eb;">Our Vision</h2>
+        <p>To become the most trusted platform for learning roadmaps, enabling everyone to pursue their education or career goals with confidence and clarity.</p>
+      </div>
+    </div>
+
+    <div class="zigzag-item image-left">
+      <div class="zigzag-image">
+        <img src="userfriendli.jpg" alt="Why Choose Us Image" />
+      </div>
+      <div class="zigzag-text">
+        <h2 style="color:  #4141eb;">Why Choose Us?</h2>
+        <p>We provide easy-to-follow roadmaps, expert-curated study links, modern UI, and a student-first approach. Your journey matters — and we’re here to guide it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📞 Footer -->
+   <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        <h3 style="color: #00B4D8;">Contact Us</h3>
+        <p>Email: support@roadmapsite.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Location: Ahmedabad, Gujarat, India</p>
+      </div>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Roadmap Platform. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 🎯 Slider Script -->
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        dots[i].classList.remove('active');
+      });
+      slides[index].classList.add('active');
+      dots[index].classList.add('active');
+      currentSlide = index;
+    }
+
+    function nextSlide() {
+      let next = (currentSlide + 1) % slides.length;
+      showSlide(next);z
+    }
+
+    function moveToSlide(index) {
+      showSlide(index);
+    }
+
+    setInterval(nextSlide, 5000);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Choose Your Path - Roadmap</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<script>
+  function toggleOptions(box) {
+    const options = box.querySelector('.sub-options');
+    const allOptions = document.querySelectorAll('.sub-options');
+    allOptions.forEach(opt => {
+      if (opt !== options) opt.style.display = 'none';
+    });
+    options.style.display = options.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function filterCategories() {
+    const input = document.getElementById('searchBar').value.toLowerCase();
+    const boxes = document.querySelectorAll('.category-box');
+    
+    boxes.forEach(box => {
+      const title = box.querySelector('h3').textContent.toLowerCase();
+      if (title.includes(input)) {
+        box.style.display = 'block';
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        box.style.border = '2px solid #00B4D8';
+        setTimeout(() => box.style.border = 'none', 1500);
+      } else {
+        box.style.display = 'none';
+      }
+    });
+
+    if (input === '') {
+      boxes.forEach(box => box.style.display = 'block');
+    }
+  }
+</script>
+<script>
+  function filterCategories() {
+    const input = document.getElementById('searchBar').value.toLowerCase();
+    const categoryBoxes = document.querySelectorAll('.category-box');
+
+    categoryBoxes.forEach(box => {
+      const title = box.querySelector('h3').textContent.toLowerCase();
+      const subOptions = Array.from(box.querySelectorAll('.sub-options a')).map(a => a.textContent.toLowerCase());
+
+      // Combine title and all sub-options for flexible matching
+      const allText = [title, ...subOptions].join(' ');
+
+      if (allText.includes(input)) {
+        box.style.display = 'block';
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        box.style.border = '2px solid #00B4D8';
+        setTimeout(() => box.style.border = 'none', 1500);
+      } else {
+        box.style.display = 'none';
+      }
+
+      // Show all if search bar is cleared
+      if (input === '') {
+        box.style.display = 'block';
+      }
+    });
+  }
+</script>
+
+
+
+<body>
+  <header class="navbar">
+   <nav class="nav-container">
+  <div class="logo">
+    <img src="logof.jpg" alt="Logo" />
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="roadmap.html">Roadmap</a></li>
+    <li><a href="resorces.html">Resources</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    
+  </ul>
+</nav>
+</header>
+
+<section class="search-section">
+  <input type="text" id="searchBar" placeholder="Search field... (e.g., IT, Management)" onkeyup="filterCategories()" />
+</section>
+
+
+  <section class="roadmap-categories">
+    <div class="category-box" onclick="toggleOptions(this)">
+      <h3>Information Technology</h3>
+      <div class="sub-options">
+        <a href="#">Cyber Security</a>
+        <a href="#">Data Analysis</a>
+        <a href="#">Web Development</a>
+        <a href="#">Mobile App Dev</a>
+        <a href="#">Cloud Computing</a>
+      </div>
+    </div>
+
+    <div class="category-box" onclick="toggleOptions(this)">
+      <h3>Management</h3>
+      <div class="sub-options">
+        <a href="#">Human Resource</a>
+        <a href="#">Business Analyst</a>
+        <a href="#">Operations Manager</a>
+        <a href="#">Marketing Specialist</a>
+      </div>
+    </div>
+
+    <div class="category-box" onclick="toggleOptions(this)">
+      <h3>Government Exams</h3>
+      <div class="sub-options">
+        <img src="frontend/roadmap  project/upscimg" alt="UPSC">
+        <a href="#">GPSC</a>
+        <a href="#">SSC</a>
+        <a href="#">Banking Exams</a>
+        <a href="#">Railway</a>
+      </div>
+    </div>
+
+    <div class="category-box" onclick="toggleOptions(this)">
+      <h3>Civil Engineering</h3>
+      <div class="sub-options">
+        <a href="#">Structural Design</a>
+        <a href="#">Construction Management</a>
+        <a href="#">Site Engineering</a>
+      </div>
+    </div>
+
+    <div class="category-box" onclick="toggleOptions(this)">
+      <h3>Commerce</h3>
+      <div class="sub-options">
+        <a href="#">Chartered Accountant</a>
+        <a href="#">Investment Banking</a>
+        <a href="#">Accounts Manager</a>
+      </div>
+    </div>
+
+    <div class="category-box" onclick="toggleOptions(this)">
+      <h3>Creative Fields</h3>
+      <div class="sub-options">
+        <a href="#">Graphic Design</a>
+        <a href="#">UI/UX</a>
+        <a href="#">Video Editing</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        <h3 style="color: #00B4D8;">Contact Us</h3>
+        <p>Email: support@roadmapsite.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Location: Ahmedabad, Gujarat, India</p>
+      </div>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Roadmap Platform. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleOptions(box) {
+      const options = box.querySelector('.sub-options');
+      const allOptions = document.querySelectorAll('.sub-options');
+      allOptions.forEach(opt => {
+        if (opt !== options) opt.style.display = 'none';
+      });
+      options.style.display = options.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+</body>
+</html>
